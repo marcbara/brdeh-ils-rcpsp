@@ -117,3 +117,7 @@ A fresh run on a separate checkout reproduced the stored rows exactly for V7sb, 
 - **CPU time.** The runs were made on a different machine from the archived V0/V5/V6, so CPU times in `v7_mechanism.csv` should only be compared between V7 arms.
 - **Julia version.** The runs used Julia 1.10.4, not the 1.11.9 pinned for the paper. V6 rerun with this setup gives the same trajectories as the archive (checked on j30/j301_6 and j120/j1201_3, seeds 1–2).
 - **Hashes.** `v7sb_frozen.sha256` hashes the files with LF line endings, as git stores them. On a Windows checkout with `core.autocrlf=true`, check them with `git show :<path> | sha256sum`.
+
+## Best of ten runs
+
+`best10.py` computes the mean and the best-of-ten gaps of V7sb at 1,000, 5,000 and 50,000 schedules from `data/V7sb_traj.csv.gz` (the best-of-ten column of Table 5 of the paper). Run from the repository root: `python analysis/v7/best10.py`.
